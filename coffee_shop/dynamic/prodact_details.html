@@ -1,0 +1,71 @@
+{% load static %}
+<body>
+     <!-- Navbar Start -->
+     <div class="container-fluid fixed-top px-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="top-bar row gx-0 align-items-center d-none d-lg-flex">
+            <div class="col-lg-6 px-5 text-start">
+                <small><i class="fa fa-map-marker-alt me-2"></i>Kochi,Kerala,India</small>
+                <small class="ms-4"><i class="fa fa-envelope me-2"></i>caffeinecoffee@gmail.com.com</small>
+            </div>
+            <div class="col-lg-6 px-5 text-end">
+                <small>Follow us:</small>
+                <a class="text-body ms-3" href=""><i class="fab fa-facebook-f"></i></a>
+                <a class="text-body ms-3" href=""><i class="fab fa-twitter"></i></a>
+                <a class="text-body ms-3" href=""><i class="fab fa-linkedin-in"></i></a>
+                <a class="text-body ms-3" href=""><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-light py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+            <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+                <h1 class="fw-bold text-primary m-0">CAFFEINE<span class="text-secondary">    CO</span>FFEE</h1>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                
+                
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <h2 class="heading">Inventory </h2>
+    
+    <div class="table-wrapper">
+
+        <table class="fl-table">
+                                 
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    
+                    <th>Stock Quandity</th>
+                    <th colspan="2" align="center"> Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in product %}
+                <tr>
+                    <td><img src="{{i.product_img.url}}"  class="product-image"></td>
+                    <td>{{ i.product_name }}</td>
+                    <td>{{ i.product_price }}</td>
+                    <td class="description">{{ i.product_description }}</td>
+                    
+                    <td>{{ i.qty}}</td>
+                    <td>
+                        <a href="/edit?idn={{i.id}}" ><button class="edit-button">Edit</button></a>
+                  </td>   
+                  <td>
+                    <a href="/delete?idno={{i.id}}"  class="del-btn"><button>Delete</button></a>
+   
+                  </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>

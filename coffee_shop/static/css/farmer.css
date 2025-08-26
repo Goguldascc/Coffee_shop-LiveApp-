@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+  }
+  
+  .heading {
+    text-align: center;
+    margin-top: 20px;
+    color: #333;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .table-wrapper {
+    margin: 20px auto;
+    overflow-x: auto;
+    max-width: 90%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  
+  .fl-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+  }
+  
+  .fl-table th, .fl-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+  }
+  
+  .fl-table th {
+    background-color: #f4f4f4;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  .fl-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .fl-table tbody tr:hover {
+    background-color: #f1f1f1;
+  }
+  
+  .product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .description {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .description:hover {
+    white-space: normal;
+    overflow: visible;
+    word-wrap: break-word;
+    background-color: #f4f4f4;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+  }
+  /* Style for the Edit button */
+  .edit-button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 10px; /* Add space between the buttons */
+  }
+  
+  .edit-button:hover {
+    background-color: darkgreen;
+  }
+  
+  /* Style for the Remove button */
+  .remove-button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .remove-button:hover {
+    background-color: darkred;
+  }
+  
+  /* Ensure proper alignment of buttons in the table cell */
+  td {
+    vertical-align: middle;
+    text-align: center;
+  }
+  

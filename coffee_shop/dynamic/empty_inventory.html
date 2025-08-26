@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nothing Here</title>
+  
+</head>
+<body>
+  <div class="empty-container">
+    <div class="empty-message">
+      <h1>Oops, It's Empty!</h1>
+      <p>It seems like there's nothing to display here.</p>
+      <p>Come back later or explore other sections!</p>
+      <a href="/upload" class="explore-button">Upload Now</a>
+      <a href="/farmerhome" class="explore-button"> Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>
+<style>   
+    /* Resetting margin, padding, and box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.empty-container {
+  background-color: #fff;
+  padding: 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+}
+
+.empty-message h1 {
+  font-size: 36px;
+  color: #2e2e2e;
+  margin-bottom: 20px;
+}
+
+.empty-message p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.explore-button {
+  font-size: 18px;
+  padding: 12px 30px;
+  background-color: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.explore-button:hover {
+  background-color: #2980b9;
+}
+
+.explore-button:active {
+  transform: scale(0.98);
+}
+
+</style>

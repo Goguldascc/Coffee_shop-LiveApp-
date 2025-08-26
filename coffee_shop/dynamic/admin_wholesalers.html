@@ -1,0 +1,40 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+        <!-- End of Sidebar Section -->
+ <main>
+      <!-- End of Recent Orders -->
+      <!-- Recent Donation request Table -->
+      <h2 class="heading">Users</h2>
+      <div class="table-wrapper">
+          <table class="fl-table">
+              <thead>
+                  <tr>
+                    <link rel="stylesheet" href="{% static 'css/farmer.css' %}">  
+                      <th>Name</th>
+                      <th>email</th>
+                      <th>Contact Number</th>
+                      <th>Password</th>
+                      
+                  </tr>
+              </thead>
+              <tbody>
+                  {% for i in wholesalers %}
+                          <tr>
+                              <td>{{i.r_name}}</td>
+                              <td>{{i.r_email }}</td>
+                              <td>{{i.r_mobilenumber }}</td>
+                              <td>{{i.r_cpassword}}</td>
+                          </tr>
+                  {% endfor %}
+              </tbody>                
+          </table>
+      </div>
+    <!-- End of User section  -->
+
+  </main>
+  <!-- End of Main Content -->
+</body>
+
+</html>
+{% endblock %}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      width: 80%;
+      margin: auto;
+    }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      background-color: #fff;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .product img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+    }
+    .product-info {
+      flex: 1;
+      margin-left: 20px;
+    }
+    .product-info h3 {
+      margin: 0;
+    }
+    .product-info p {
+      margin: 5px 0;
+      color: #777;
+    }
+    .product-price {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+    }
+    .quantity-btn {
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .quantity-input {
+      width: 40px;
+      text-align: center;
+      margin: 0 10px;
+    }
+    .add-to-cart {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .add-to-cart:hover {
+      background-color: #218838;
+    }
+    .cart-summary {
+      background-color: #fff;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .cart-summary h2 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cart</h1>
+    {% for a in cart %}
+
+    <!-- Product 1 -->
+    <div class="product" id="product1">
+      <img src="{{a.re_product.product_img.url }}" alt="Product Image">
+      <div class="product-info">
+        <h3>{{ a.re_product.product_name }}</h3>
+        <p>{{ a.re_product.product_description }}</p>
+        <p class="product-price">MRP.{{ a.re_product.product_price }}</p>
+      </div>
+      <div class="quantity-control">
+        
+        <input class="quantity-input" id="quantity-product1" type="number" value="{{ a.quandity }}" min="1" readonly>
+        <button class="remove-item" style="background-color: red; border-radius: 10px;"><a href="/recart_delete?pid={{a.id}}" style="text-decoration: none; color:rgb(242, 235, 235) ; ">Remove</a></button>
+
+        
+      </div>
+    </div>
+    {% endfor %}    
+
+    
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+     
+      <span>Total: <div id="total-price">
+        <input type="text" id="totalamount" value="{{ total }}" readonly>
+    </div></span>
+    <button id="payNow" class="by" data-amount="{{ total }}" onclick="payNow()">Pay Now</button>
+    
+     
+      
+    </div>
+  </div>
+  
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        function payNow() {
+    // Get the amount from the input field, remove the ₹ symbol, and convert it to an integer
+    const amount = parseInt(document.getElementById("totalamount").value.replace("₹", "").trim(), 10);
+
+    // Ensure amount is valid
+    if (isNaN(amount) || amount <= 0) {
+        alert("Invalid amount.");
+        return;
+    }
+
+    // Make the API call to create the Razorpay order
+    fetch("/create_recart_order/").then(response => response.json()).then(data => {
+        if (data.error) {
+            alert("Error: " + data.error);
+            return;
+        }
+
+        if (!data.razorpay_order_id) {
+            alert("Failed to create order. Please try again.");
+            return;
+        }
+
+        var options = {
+            "key": data.razorpay_key,
+            "amount": data.amount * 100,  // The amount already comes in INR (not paise), so multiply by 100 here.
+            "currency": "INR",
+            "name": "Caffain Coffee",
+            "description": "Total Cart Payment",
+            "order_id": data.razorpay_order_id,
+            "handler": function (response) {
+                fetch("/payment_success/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: new URLSearchParams({
+                        "razorpay_payment_id": response.razorpay_payment_id,
+                        "razorpay_order_id": response.razorpay_order_id,
+                        "razorpay_signature": response.razorpay_signature,
+                    })
+                }).then(res => res.json()).then(result => {
+                    alert(result.message);
+                    if (result.message === "Payment Successful") {
+                        window.location.href = "/success_page/";
+                    }
+                }).catch(error => console.error("Error:", error));
+            },
+            "prefill": {
+                "name": "Customer Name",
+                "email": "customer@example.com",
+                "contact": "9999999999"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+
+        var rzp = new Razorpay(options);
+        rzp.open();
+    }).catch(error => {
+        console.error("Error:", error);
+        alert("Failed to connect to server. Please try again.");
+    });
+}
+
+    
+
+    
+    </script>
+  
+
+ 
+</body>
+</html>

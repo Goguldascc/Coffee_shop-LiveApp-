@@ -1,0 +1,92 @@
+body{
+    background-image:url(../img/9384172.jpg) ;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.log{
+    width: 500px;
+    height: 300px;
+    margin-left: 550px;
+    margin-top: 250px;
+}
+
+h1{
+    margin-left: 180px;
+    align-content: center;
+   
+}
+
+.bdy{
+    width: 500px;
+    height: 350px;
+    
+    margin-top: 100px;
+    margin-left: 850px;
+    
+   
+    box-shadow: #67c18b;
+    color:#060605;
+    font-size: 25px;
+}
+#sign{
+    margin-left: 200px;
+    color: #000000;
+    
+}
+
+input{
+    font-size: 20px;
+    opacity: 95%;
+    border-radius: 10px;
+    margin-left: px;
+    opacity: 80%;
+    background-color:#00000044;
+    filter: brightness(100%);
+    border-radius: 15px;
+    text-align: center;
+    color:#000000;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+label{
+    margin-left: 100px;
+    color:#0c1026 ;
+    font-family: Times, "Times New Roman", Georgia, serif;
+    font-size: 20PX;
+
+    
+}
+table{
+    margin-top: 100px;
+    margin-top: 50px;
+}
+button{
+    padding: 10px 20px; /* Space around the text */
+  font-size: 16px; /* Text size */
+  font-weight: bold; /* Make text bold */
+  text-align: center; /* Center the text */
+  color: rgba(5, 6, 12, 0.652); /* Text color */
+  background-color: #4caf4f00; /* Green background */
+  border: none; /* Remove the default border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Change cursor to a pointer on hover */
+  transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transitions */
+    
+}
+input:hover{
+    background-color: rgba(19, 170, 94, 0.385);
+    color: #030d03;
+}
+button:hover{
+    background-color: #04ff00; /* Darker green when hovered */
+    transform: scale(1.05); /* Slightly increase the size */
+    
+}
+button:focus {
+    outline: none; /* Remove the default focus outline */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5); /* Add custom focus effect */
+}
+button:active {
+    background-color: #c2cf76; /* Even darker green when clicked */
+    transform: scale(1); /* Reset size to normal */
+}

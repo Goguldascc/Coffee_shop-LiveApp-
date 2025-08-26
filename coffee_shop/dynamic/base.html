@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>Spices</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/Styles.css' %}">
+      <link rel="stylesheet" type="text/css" href="{% static 'css/Base.css' %}">
+      <link rel="stylesheet" type="text/css" href="{% static 'css/vendor.css' %}">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+      <!-- fevicon -->
+      <link rel="icon" href="images/fevicon.png" type="image/gif" />
+      <!-- font css -->
+      <link href="{% static 'https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap' %}" rel="stylesheet">
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="{% static 'css/jquery.mCustomScrollbar.min.css' %}">
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="{% static 'https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css' %}">
+   </head>
+   <body>
+      <div class="header_section">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <a class="navbar-brand"href="index.html"><img src="{% static 'images/log.png' %}" class="pic" ></a>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="col-11 col-md-7">
+                  <form method="GET" action="/search" class="search-form">
+                    <input type="text" name="name" placeholder="Search for a product..." required>
+                    <button type="submit">Search</button>
+                  </form>
+                </div>
+            
+            <div class="col-sm-8 col-lg-4 d-flex justify-content-end gap-5 align-items-center mt-4 mt-sm-0 justify-content-center justify-content-sm-end">
+              <div class="support-box text-end d-none d-xl-block">
+                <span class="fs-6 text-muted">For Support?</span>
+                <h5 class="mb-0"></h5>
+              </div>
+  
+              <ul class="d-flex justify-content-end list-unstyled m-0">
+                <li>
+                  <a href="/" class="rounded-circle bg-light p-2 mx-1" style="text-decoration:none;">Logout
+                  </a>
+                </li>
+                &nbsp;&nbsp;&nbsp;
+                <li>
+                <a href="/Profile" class="rounded-circle bg-light p-2 mx-1">
+                  <svg width="24" height="24" viewBox="0 0 24 24">
+                     <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 1.6c-3 0-9 1.5-9 4.4v2h18v-2c0-2.9-6-4.4-9-4.4z"/>
+                  </svg>
+               </a>
+            </li>&nbsp;&nbsp;&nbsp;
+                <li>
+                  <a href="#" class="rounded-circle bg-light p-2 mx-1">
+                     <svg width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                     </svg>
+                  </a>
+                  
+                </li>&nbsp;&nbsp;&nbsp;
+                <li>
+                  <a href="/cart" class="rounded-circle bg-light p-2 mx-1">
+                     <svg width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.82 10l.94 2h7.96c.75 0 1.41.41 1.75 1.03l3.24 5.83c.24.44.03.98-.44 1.14-.35.12-.73.03-1-.26l-2.4-2.4H8.16c-.33 0-.64-.17-.82-.44l-3-5.37L1.59 3H1V1h2.5c.28 0 .53.16.65.41L7.82 10z"/>
+                     </svg>
+                  </a>                  
+              </li>&nbsp;&nbsp;&nbsp;
+              </ul>
+          </div>
+         </div>
+         <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop">Shop</a>
+            <a href="feedback">Feedback</a>
+         </div>
+         
+      
+         
+    {% block content %}
+    {% endblock %}

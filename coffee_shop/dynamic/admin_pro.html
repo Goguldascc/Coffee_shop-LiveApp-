@@ -1,0 +1,89 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+
+<main>
+    <div>
+    
+	</section>
+    <table class="table table-bordered table-striped table-hover" style="background-color:rgba(148, 152, 198, 0.54);margin-top:50px">
+        <th class="success" style="color: white; font-size: 30px;"> Image</th>
+        <th class="success" style="color: white; font-size: 25px;">Product name</th>
+        <th class="success" style="color: white; font-size: 25px;">Price</th>
+        <th class="success" style="color: white; font-size: 25px;">Description</th>
+        
+        <th class="success" style="color: white; font-size: 25px;">Stock Count</th>
+        <th class="success" style="color: white; font-size: 25px;">Actions</th>
+        
+        {% for i in products %}
+        <tr style="background-color:rgb(255, 216, 216);width: 700px;">
+            <td>
+                <img src="{{ i.product_img.url }}" alt="" class="product-image">
+            </td>
+            
+            <td style="text-align: center; font-size: 22px;">{{ i.product_name }}</td>
+            <td style="text-align: center; font-size: 22px;">{{ i.product_price }}</td>
+            <td style="text-align: center; font-size: 22px;">{{ i.product_description }} </td>
+            <td style="text-align: center; font-size: 22px;">{{ i.qty }}</td>
+            <td style="text-align: center; font-size: 22px;">
+                
+        
+                <a href="pro_delete?idn={{i.id}}" class="btn" style="margin: 5px; padding: 5px 10px; font-size: 14px;">
+                    Remove
+                </a><br>
+            </td>
+            <td style="text-align: center; font-size: 12px;">{{ i.admin_remark }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</main>
+<style>
+    
+    td:hover{
+        color: darkblue;
+        font-size: 50px;
+    }
+    .btn{
+        display: inline-block;
+        background-color:rgba(253, 251, 251, 0.42); /* Red color for health theme */
+        color: rgb(96, 69, 69);
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.3s ease;
+        border: none;
+        cursor: pointer;
+
+    }
+    .btn:hover{
+        background-color:rgb(255, 0, 0); 
+        color: azure;
+    }
+
+    .health-btn {
+        display: inline-block;
+        background-color:rgba(253, 251, 251, 0.42); /* Red color for health theme */
+        color: rgb(96, 69, 69);
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .health-btn:hover {
+
+        background-color:rgb(0, 255, 21); /* Darker red on hover */
+    }
+   
+
+</style>
+
+{% endblock %}

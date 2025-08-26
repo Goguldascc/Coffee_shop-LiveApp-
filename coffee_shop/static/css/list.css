@@ -1,0 +1,186 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+}
+/*** Navbar ***/
+.fixed-top {
+  transition: .5s;
+}
+
+.top-bar {
+  height: 45px;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+}
+
+.navbar .dropdown-toggle::after {
+  border: none;
+  content: "\f107";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.navbar .navbar-nav .nav-link {
+  padding: 25px 15px;
+  color: #555555;
+  font-weight: 500;
+  outline: none;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active {
+  color: var(--dark);
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav {
+      margin-top: 10px;
+      border-top: 1px solid rgba(0, 0, 0, .07);
+      background: #FFFFFF;
+  }
+
+  .navbar .navbar-nav .nav-link {
+      padding: 10px 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar .nav-item .dropdown-menu {
+      display: block;
+      visibility: hidden;
+      top: 100%;
+      transform: rotateX(-75deg);
+      transform-origin: 0% 0%;
+      transition: .5s;
+      opacity: 0;
+  }
+
+  .navbar .nav-item:hover .dropdown-menu {
+      transform: rotateX(0deg);
+      visibility: visible;
+      transition: .5s;
+      opacity: 1;
+  }
+}
+
+
+.heading {
+  text-align: center;
+  margin-top: 20px;
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.table-wrapper {
+  margin: 20px auto;
+  overflow-x: auto;
+  max-width: 90%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.fl-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.fl-table th, .fl-table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+}
+
+.fl-table th {
+  background-color: #f4f4f4;
+  color: #333;
+  font-weight: bold;
+}
+
+.fl-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.fl-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.description {
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.description:hover {
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
+  background-color: #f4f4f4;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+/* Style for the Edit button */
+.edit-button {
+  background-color: rgb(0, 255, 0);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px; /* Add space between the buttons */
+}
+
+.edit-button:hover {
+  background-color: darkgreen;
+}
+
+/* Style for the Remove button */
+.remove-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.del-btn:hover {
+  background-color: darkred;
+}
+
+/* Ensure proper alignment of buttons in the table cell */
+td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.del-btn{
+  background-color: rgba(246, 16, 16, 0.246);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+
+}

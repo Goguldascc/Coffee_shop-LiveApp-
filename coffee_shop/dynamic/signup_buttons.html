@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Wholesaler Retailer</title>
+  <link rel="stylesheet" href="style.css">  
+</head>
+<body>
+  <h1 style="margin-bottom: 50px;">Choose your category <h1>
+  <div class="button-container">
+    <a href="farmer_reg"><button class="btn farmer">Farmer</button></a>
+    <a href="retailer"><button class="btn wholesaler">Wholesaler</button></a>
+    <a href="signup"><button class="btn retailer">Retailer</button></a>
+  </div>
+</body>
+<style>
+  /* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  gap: 20px;
+}
+
+/* Button Styling */
+.btn {
+  padding: 15px 30px;
+  font-size: 50px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.farmer {
+  background-color: #36c23a;
+  color: white;
+}
+
+.wholesaler {
+  background-color: #FF9800;
+  color: white;
+}
+
+.retailer {
+  background-color: #2196F3;
+  color: white;
+}
+
+/* Hover Effects */
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.farmer:hover {
+  background-color: #00f2ff;
+  color: #2196F3;
+}
+
+.wholesaler:hover {
+  background-color: #f50000;
+  color: #f4f4f4;
+}
+
+.retailer:hover {
+  background-color: #7d2ca5;
+  color: aliceblue;
+}
+
+</style>
+</html>

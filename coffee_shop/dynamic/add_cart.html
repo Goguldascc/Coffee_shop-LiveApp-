@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'css/add_cart.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to cart</title>
+    <script src="{% static 'js/cart_add.js' %}"></script>
+</head>
+<body>
+    <!-- nav start -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- nav end -->
+    
+    
+<!-- wrapper -->
+<div class="wrapper">
+    <h1>Bike Stock</h1>
+<span><i class="shopping-cart"></i></span>
+
+   <div class="clear"></div>
+   <!-- items -->
+   <div class="items">
+       <!-- single item -->
+       <div class="item">
+          
+35  <main class="page-content">
+    {% for i in productdata %}
+36      <div class="card"style="background-image: url({{i.product_img.url}});" >
+37          <div class="content">
+38              <h2 class="title">{{i.product_name}}</h2>
+39              <h2 class="title">{{i.product_price}}</h2>
+41              <p class="copy">{{i.product_description}}</p>
+42              <button class="btn" ><a href="">ADD TO CART</a></button>
+43          </div>
+44      </main>
+45  {% endfor %}
+
+        
+        </div>
+    </div>
+              
+        
+       
+   </div>
+   <!--/ items -->
+</div>
+<!--/ wrapper -->
+    
+</body>
+</html>

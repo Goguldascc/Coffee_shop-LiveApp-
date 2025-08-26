@@ -1,0 +1,39 @@
+
+{% load static %}
+
+<body>
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <h2 class="heading">Edit Page</h2>
+    <div class="table-wrapper">
+        <form method="POST" action="update">
+            <table class="fl-table">
+                {% csrf_token %}
+                <thead>
+                    <tr>
+                    
+                        <th>Product Name</th>
+                        <th> Single product Price</th>
+                        <th>Description</th>
+                        <th>Stock Quandity</th>
+                        <th colspan="2" align="center"> Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in product %}
+                    <tr>
+                    
+                        <td><input type="text" value="{{ i.product_name }}" name="p_name"></td>
+                        <input type="text" value="{{i.id}}" name="idl" hidden></td>
+                        <td><input type="text" value="{{ i.product_price }}" name="p_price"></td>
+                        <td class="description" > <input type="text" value="{{ i.product_description }}" name="des"></td>
+                        
+                        
+                        <td><input type="text" value="{{ i.qty}}" name="qty"></td>
+                        <td><button class="edit-button" type="submit">Update</button></td>  
+                    </tr> 
+                  
+                {% endfor %}
+                </tbody>
+            </table>
+        </form>
+    </div>

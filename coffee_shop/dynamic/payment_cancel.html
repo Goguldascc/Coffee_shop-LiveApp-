@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Canceled</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8d7da;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: #721c24;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #721c24;
+        }
+
+        p {
+            font-size: 1.25rem;
+            color: #856404;
+        }
+
+        .message-container {
+            background-color: #f8d7da;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #f5c6cb;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 100%;
+        }
+
+        .btn-try-again {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-try-again:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <h1>Payment Canceled</h1>
+        <p>Your payment was not successful. Please try again.</p>
+        <a href="#" class="btn-try-again">Try Again</a>
+    </div>
+</body>
+</html>
